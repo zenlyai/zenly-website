@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>zenly.ai — intelligence. simplified.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --black: #0a0a0a;
+  --off-black: #111111;
+  --dark: #1a1a1a;
+  --mid: #2a2a2a;
+  --rule: #222;
+  --white: #f7f5f2;
+  --off-white: #eeece9;
+  --muted: #555;
+  --faint: #333;
+  --accent: #f7f5f2;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--white);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 0.5px solid rgba(247,245,242,0.3);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+}
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  border-bottom: 0.5px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  border-color: var(--rule);
+  backdrop-filter: blur(10px);
+}
+.nav-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.nav-logo span { font-size: 11px; font-weight: 300; color: var(--muted); letter-spacing: 1px; margin-left: 3px; vertical-align: super; }
+.nav-links { display: flex; gap: 40px; align-items: center; }
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black) !important;
+  background: var(--white);
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s !important;
+}
+.nav-cta:hover { background: var(--off-white) !important; }
+
+/* Sections */
+section { padding: 140px 60px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,245,242,0.03) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-h1 em { font-style: italic; color: var(--muted); }
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  padding: 16px 36px;
+  text-decoration: none;
+  transition: background 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--off-white); }
+.btn-ghost {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-ghost:hover { color: var(--white); }
+.btn-ghost::after { content: '→'; transition: transform 0.2s; }
+.btn-ghost:hover::after { transform: translateX(4px); }
+.hero-scroll {
+  position: absolute;
+  bottom: 40px; left: 60px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--faint);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.2s forwards;
+}
+.hero-scroll::before {
+  content: '';
+  display: block;
+  width: 40px; height: 0.5px;
+  background: var(--faint);
+}
+.hero-counter {
+  position: absolute;
+  bottom: 40px; right: 60px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--faint);
+  opacity: 0;
+  animation: fadeUp 0.8s 1.2s forwards;
+}
+
+/* ── MARQUEE STRIP ── */
+.marquee-wrap {
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  padding: 18px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 25s linear infinite;
+}
+.marquee-track span {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--faint);
+  text-transform: uppercase;
+  padding: 0 40px;
+}
+.marquee-track span.dot { padding: 0; color: var(--faint); }
+
+/* ── SERVICES ── */
+#services { background: var(--black); }
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 80px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px; height: 0.5px;
+  background: var(--muted);
+}
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 100px;
+}
+.services-h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+}
+.services-h2 em { font-style: italic; color: var(--muted); }
+.services-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 400px;
+  align-self: end;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.5px solid var(--rule);
+}
+.service-card {
+  padding: 48px 40px;
+  border-right: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:nth-child(3n) { border-right: none; }
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 0.5px;
+  background: var(--white);
+  transition: width 0.4s ease;
+}
+.service-card:hover::after { width: 100%; }
+.service-card:hover { background: rgba(247,245,242,0.02); }
+.service-num {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--faint);
+  margin-bottom: 28px;
+}
+.service-icon {
+  font-size: 24px;
+  margin-bottom: 20px;
+  display: block;
+}
+.service-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+.service-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── HOW IT WORKS ── */
+#how { background: var(--off-black); border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); }
+.how-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 100px;
+}
+.how-h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+}
+.how-h2 em { font-style: italic; color: var(--muted); }
+.how-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  align-self: end;
+}
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 0.5px solid var(--rule); }
+.step {
+  padding: 48px 36px;
+  border-right: 0.5px solid var(--rule);
+  position: relative;
+}
+.step:last-child { border-right: none; }
+.step-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 56px;
+  color: var(--rule);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.step-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.step-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.step-arrow {
+  position: absolute;
+  top: 50px; right: -12px;
+  font-size: 18px;
+  color: var(--faint);
+  z-index: 2;
+}
+.step:last-child .step-arrow { display: none; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--white);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  padding: 0 48px;
+  border-right: 0.5px solid #ddd;
+  text-align: center;
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child { border-right: none; }
+.stat-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--black); }
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: start;
+}
+.contact-left { }
+.contact-h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.contact-h2 em { font-style: italic; color: var(--muted); }
+.contact-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 48px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.contact-info-item::before {
+  content: '';
+  display: block;
+  width: 20px; height: 0.5px;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.contact-right { }
+.form-group { margin-bottom: 32px; }
+.form-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--rule);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--white); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--faint); }
+.form-textarea { min-height: 100px; }
+.form-submit {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  border: none;
+  padding: 18px 48px;
+  cursor: none;
+  transition: background 0.2s;
+  width: 100%;
+  margin-top: 16px;
+  font-family: 'DM Sans', sans-serif;
+}
+.form-submit:hover { background: var(--off-white); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 0.5px solid var(--rule);
+  padding: 48px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.footer-logo span { font-size: 10px; font-weight: 300; color: var(--muted); letter-spacing: 1px; margin-left: 3px; vertical-align: super; }
+.footer-copy { font-size: 11px; color: var(--faint); letter-spacing: 1px; }
+.footer-links { display: flex; gap: 32px; }
+.footer-links a {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--faint);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--white); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  section { padding: 100px 24px; }
+  #hero { padding: 0 24px; }
+  .hero-h1 { font-size: 48px; }
+  .services-header, .how-header, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(2) { border-right: none; }
+  .stats-bar { grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px 24px; }
+  .stat-item { border-right: none; text-align: left; padding: 0; }
+  footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .hero-scroll, .hero-counter { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">zenly<span>ai</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">Process</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Free Audit</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Intelligence. Simplified.</p>
+    <h1 class="hero-h1">AI that works<br><em>while you don't.</em></h1>
+    <p class="hero-sub">We build custom AI systems that handle your scheduling, invoicing, inventory, compliance and more — so you can focus on growing.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book free audit</a>
+      <a href="#services" class="btn-ghost">See what we do</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll to explore</div>
+  <div class="hero-counter">01 / 04</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Smart Scheduling</span><span class="dot">·</span>
+    <span>Invoice Automation</span><span class="dot">·</span>
+    <span>Inventory Intelligence</span><span class="dot">·</span>
+    <span>Client Portals</span><span class="dot">·</span>
+    <span>Compliance Reporting</span><span class="dot">·</span>
+    <span>Lending Assistant</span><span class="dot">·</span>
+    <span>Website Development</span><span class="dot">·</span>
+    <span>AI Automation</span><span class="dot">·</span>
+    <span>Smart Scheduling</span><span class="dot">·</span>
+    <span>Invoice Automation</span><span class="dot">·</span>
+    <span>Inventory Intelligence</span><span class="dot">·</span>
+    <span>Client Portals</span><span class="dot">·</span>
+    <span>Compliance Reporting</span><span class="dot">·</span>
+    <span>Lending Assistant</span><span class="dot">·</span>
+    <span>Website Development</span><span class="dot">·</span>
+    <span>AI Automation</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">What we build</div>
+  <div class="services-header">
+    <h2 class="services-h2 reveal">Six problems.<br><em>One platform.</em></h2>
+    <p class="services-desc reveal">We don't sell software. We build intelligence tailored to your exact workflow — deployed in 72 hours, no code changes needed on your end.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <p class="service-num">01</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Smart Scheduling</h3>
+      <p class="service-body">AI books, reschedules, and sends reminders automatically. Zero double bookings. Zero missed follow-ups. Your calendar runs itself.</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">02</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Invoice Automation</h3>
+      <p class="service-body">Auto-generate invoices, track payment status, and follow up on overdue accounts without lifting a finger. Get paid faster.</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">03</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Inventory Intelligence</h3>
+      <p class="service-body">Real-time stock alerts, demand forecasting, and automatic reorder triggers. Never overstock or run out again.</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">04</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Client Portal</h3>
+      <p class="service-body">A branded hub where your clients track projects, access documents, and communicate — all in one place, under your name.</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">05</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Compliance Reports</h3>
+      <p class="service-body">Auto-generate regulatory reports from your existing data. Always audit-ready. No more last-minute scrambles before deadlines.</p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">06</p>
+      <span class="service-icon">◈</span>
+      <h3 class="service-title">Lending Assistant</h3>
+      <p class="service-body">AI-powered credit scoring, smart loan approvals, and full tracking — from application to repayment, automated end to end.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-big">72h</div>
+    <p class="stat-label">Average deployment</p>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-big">6×</div>
+    <p class="stat-label">Faster workflows</p>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-big">0</div>
+    <p class="stat-label">Code changes needed</p>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-big">∞</div>
+    <p class="stat-label">Scalability</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label reveal">The process</div>
+  <div class="how-header">
+    <h2 class="how-h2 reveal">Simple by<br><em>design.</em></h2>
+    <p class="how-desc reveal">We handle everything. You tell us the problem. We map, build, and deploy — while you keep running your business as usual.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Free Audit</h3>
+      <p class="step-body">A 30-minute session where we map exactly which parts of your business are leaking time and money.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-title">We Build</h3>
+      <p class="step-body">Our team designs and builds your custom AI solution — trained on your data, matching your workflow.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-title">We Deploy</h3>
+      <p class="step-body">Live in 72 hours. No disruption to your existing systems. No code changes on your end. Just plug and run.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h3 class="step-title">We Iterate</h3>
+      <p class="step-body">We stay on. Monitoring performance, refining the AI, and scaling as your business grows. Ongoing support included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label reveal">Get started</div>
+      <h2 class="contact-h2 reveal">Ready to run<br><em>smarter?</em></h2>
+      <p class="contact-sub reveal">Book a free 30-minute AI audit. No fluff, no commitment. We'll tell you exactly where AI can save you hours — and what it would cost to fix it.</p>
+      <div class="contact-info reveal">
+        <div class="contact-info-item">Free 30-minute audit call</div>
+        <div class="contact-info-item">Custom solution blueprint included</div>
+        <div class="contact-info-item">No commitment required</div>
+        <div class="contact-info-item">Results visible in under 2 weeks</div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input type="text" class="form-input" placeholder="John Smith"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Business name</label>
+        <input type="text" class="form-input" placeholder="Acme Co."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="john@acme.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Biggest operational challenge</label>
+        <textarea class="form-textarea" placeholder="Tell us what's slowing you down..."></textarea>
+      </div>
+      <button class="form-submit">Book free audit →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">zenly<span>ai</span></div>
+  <p class="footer-copy">© 2026 Zenly.ai — Intelligence. Simplified.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#how">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '48px'; ring.style.height = '48px';
+      ring.style.borderColor = 'rgba(247,245,242,0.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '32px'; ring.style.height = '32px';
+      ring.style.borderColor = 'rgba(247,245,242,0.3)';
+    });
+  });
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
